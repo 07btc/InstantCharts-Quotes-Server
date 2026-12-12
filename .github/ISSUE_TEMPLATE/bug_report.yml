@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a problem with the quote server, the installer, or the docs.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The more detail you give, the faster we can help.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Which release or commit are you running?
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear, concise description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Service status
+      description: Output of `php C:\www\instantcharts\instantcharts_quotes.php status` and `Get-Service MySQL84,Apache2.4,InstantChartsQuotes`.
+      render: shell
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant lines from `07btc_com_service.log` / `07btc_com_quotes.log`.
+      render: shell
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Ordered steps that trigger the problem.
+      placeholder: |
+        1. Run ...
+        2. Observe ...
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
