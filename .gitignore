@@ -1,4 +1,4 @@
-# ---- Price history (large binary market data, not part of the source release) ----
+﻿# ---- Price history (large binary market data, not part of the source release) ----
 instantcharts_xpo/
 
 # ---- Runtime state and logs ----
@@ -17,6 +17,4 @@ Desktop.ini
 # When you set a real password, keep that value OUT of git.
 # Add your own overrides here (e.g. a local .env-style file) as needed.
 
-# ---- Release build artifacts ----
-*.zip
 
