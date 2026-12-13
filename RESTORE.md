@@ -20,5 +20,5 @@ net start InstantChartsQuotes
 sc.exe query MySQL84
 sc.exe query Apache2.4
 sc.exe query InstantChartsQuotes
-curl.exe -s -o NUL -w "%{http_code}" https://03btc.com/
+curl.exe -s -o NUL -w "%{http_code}" http://03btc.com/
 ```

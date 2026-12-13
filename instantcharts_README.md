@@ -101,13 +101,11 @@ Restart-Service InstantChartsQuotes
 
 ## TradeStation setup
 
-GlobalServer connects to the DBC port of this machine. Two rules:
-
-1. use the LAN address of this machine (`YOUR_LAN_IP`), never `127.0.0.1`:
-   with a loopback address GlobalServer takes its local branch and drops the
-   connection;
-2. the vendor package `Signal For Windows` (`C:\Program Files (x86)\DBC`) must
-   stay installed, it registers the DBC vendor in GlobalServer.
+GlobalServer connects to the DBC port of this machine, so the vendor package
+`Signal For Windows` (`C:\Program Files (x86)\DBC`) must stay installed: it
+registers the DBC vendor in GlobalServer. The service always writes this
+machine's LAN address, never `127.0.0.1` - with a loopback address
+GlobalServer takes its local branch and drops the connection.
 
 Keys are written automatically by the service on every start:
 
@@ -213,7 +211,7 @@ produces the same file name while the code is unchanged.
 - `instantcharts_4e37afd9.php` - bootstrap, loads config and bundle
 - `instantcharts_<hash>.php` - code bundle
 - `_<exchange>.php` - exchange endpoint definitions
-- `install_modules\` - httpd.conf, php.ini, my.ini, nginx configs, site pages
+- `install_modules\` - httpd.conf, php.ini, my.ini, site pages
 - `instantcharts_217e6e85\` - binary DBC templates
 - `instantcharts_12c297ea\` - logs and client state
 - `instantcharts_xpo\` - price history

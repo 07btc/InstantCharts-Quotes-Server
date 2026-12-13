@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- The site is served over plain HTTP: Apache loads no SSL module and defines no
+  `:443` virtual host; TLS is expected to be terminated in front of it.
+
+### Removed
+
+- `install_modules/nginx-03btc.conf` and `nginx-03btc-tailscale.conf` templates,
+  and the `YOUR_LAN_IP` editing step they required.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

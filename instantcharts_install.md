@@ -56,8 +56,6 @@ after unpacking a component, so a fresh machine gets a working setup:
 | `php.ini` | `C:\server\php\php.ini` |
 | `my.ini` | `C:\server\mysql\my.ini` |
 | `root-password.txt` | `C:\server\mysql\root-password.txt` |
-| `nginx-03btc.conf` | front host, `/etc/nginx/conf.d/` |
-| `nginx-03btc-tailscale.conf` | front host, Tailscale variant |
 | `site\*.php` | project directory, site pages |
 
 Paths inside the templates are absolute (`C:\server\...`), so no editing is
@@ -121,22 +119,16 @@ The service writes them on every start. To run it manually:
 php C:\www\instantcharts\instantcharts_quotes.php status
 ```
 
-Expected log line:
-
-```
-GlobalServer keys: S-1-5-21-...-1001 -> YOUR_LAN_IP:2189
-```
-
 ### 5. Verify
 
 ```powershell
 Get-Service MySQL84,Apache2.4,InstantChartsQuotes
-Get-NetTCPConnection -State Listen -LocalPort 80,443,2189,3306
-curl.exe -sk -o NUL -w "%{http_code}" https://03btc.com/
+Get-NetTCPConnection -State Listen -LocalPort 80,2189,3306
+curl.exe -s -o NUL -w "%{http_code}" http://03btc.com/
 php C:\www\instantcharts\instantcharts_quotes.php status
 ```
 
-Healthy: three services `Running`, four ports listening, `200`, `status: OK`,
+Healthy: three services `Running`, three ports listening, `200`, `status: OK`,
 `age_sec` below 15.
 
 ## Daily commands

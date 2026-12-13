@@ -72,7 +72,7 @@ python --version
 | Direction | Port | Purpose |
 |---|---|---|
 | outbound | 443 | Binance REST and WebSocket |
-| inbound | 80, 443 | site (optional) |
+| inbound | 80 | site (optional) |
 | inbound | 2189 | DBC stream for GlobalServer |
 | inbound | 3306 | MySQL for LAN clients (optional) |
 
@@ -81,7 +81,6 @@ python --version
 | Port | Service | Rule name | Allowed sources |
 |---:|---|---|---|
 | 80 | Apache, HTTP | `03btc.com HTTP (TCP 80)` | any |
-| 443 | Apache, HTTPS | `03btc.com HTTPS (TCP 443)` | any |
 | 2189 | DBC server (GlobalServer) | `DBC 2189 (GlobalServer)` | LocalSubnet, XX/24, XX/10 |
 | 3306 | MySQL | `MySQL 3306 (Remote)` | LocalSubnet, XX/24, XX/10 |
 
@@ -97,7 +96,7 @@ Check what is open and what is listening:
 
 ```powershell
 netsh advfirewall firewall show rule name="DBC 2189 (GlobalServer)"
-Get-NetTCPConnection -State Listen -LocalPort 80,443,2189,3306
+Get-NetTCPConnection -State Listen -LocalPort 80,2189,3306
 ```
 
 Notes:
@@ -113,7 +112,7 @@ Notes:
 |---|---|---|
 | `C:\www\instantcharts` | ~60 KB + bundle + dump | project |
 | `C:\www\instantcharts\instantcharts_<hash>.php` | ~50 KB | single code bundle |
-| `C:\www\instantcharts\install_modules` | ~30 KB | httpd.conf, php.ini, my.ini, nginx configs |
+| `C:\www\instantcharts\install_modules` | ~30 KB | httpd.conf, php.ini, my.ini |
 | `C:\www\instantcharts\instantcharts_217e6e85` | ~1 KB | binary DBC templates |
 | `C:\www\instantcharts\instantcharts_12c297ea` | grows | logs and client state |
 | `C:\www\instantcharts\instantcharts_xpo` | ~550 MB | price history |
@@ -133,7 +132,7 @@ Notes:
 
 ```powershell
 Get-Service MySQL84,Apache2.4,InstantChartsQuotes
-Get-NetTCPConnection -State Listen -LocalPort 80,443,2189,3306
-curl.exe -sk -o NUL -w "%{http_code}" https://03btc.com/
+Get-NetTCPConnection -State Listen -LocalPort 80,2189,3306
+curl.exe -s -o NUL -w "%{http_code}" http://03btc.com/
 php C:\www\instantcharts\instantcharts_quotes.php status
 ```

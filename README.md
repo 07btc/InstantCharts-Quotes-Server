@@ -57,7 +57,6 @@ that port over the LAN and treats the feed as a normal vendor data source.
 
 1. Clone this repository onto a Windows 10+ machine.
 2. Run `instantcharts_setup.bat` as Administrator and pick **install**.
-3. Point GlobalServer's DBC subserver at `YOUR_LAN_IP:2189`.
 
 Full instructions: **[Install](instantcharts_install.md)** ·
 **[Requirements](instantcharts_requirements.md)** ·
@@ -88,7 +87,7 @@ Full instructions: **[Install](instantcharts_install.md)** ·
 - `instantcharts_4e37afd9.php` — bootstrap, loads config and the code bundle
 - `instantcharts_<hash>.php` — the compiled code bundle
 - `_<exchange>.php` — exchange/source endpoint definitions (Binance ships implemented; others are stubs)
-- `install_modules\` — Apache / PHP / MySQL / nginx configuration templates
+- `install_modules\` — Apache / PHP / MySQL configuration templates
 - `instantcharts_217e6e85\` — binary DBC templates
 - `instantcharts.sql` — database dump
 

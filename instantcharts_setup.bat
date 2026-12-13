@@ -73,10 +73,8 @@ echo  03btc.com - quotes server installation
 echo ============================================
 echo.
 echo   Before first run, set your own credentials:
-echo     1. MySQL password - edit install_modules\root-password.txt
+echo     MySQL password - edit install_modules\root-password.txt
 echo        and instantcharts_config.php (replace CHANGE_ME in both).
-echo     2. LAN address    - edit install_modules\nginx-03btc.conf
-echo        (replace YOUR_LAN_IP with this machine's LAN IP).
 echo.
 if not exist "C:\server\_tmp" mkdir "C:\server\_tmp" >nul 2>&1
 echo [%date% %time%] install start >> "C:\server\_tmp\setup.log"

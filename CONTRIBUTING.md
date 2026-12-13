@@ -12,7 +12,7 @@ parts of the repository that are maintained as readable source:
 - **Installer and service tooling** — `instantcharts_setup.bat`,
   `instantcharts_service.py`, the start/stop scripts.
 - **Configuration and templates** — `instantcharts_config.php`,
-  `install_modules\*` (Apache, PHP, MySQL, nginx).
+  `install_modules\*` (Apache, PHP, MySQL).
 - **Entry points and helpers** — `instantcharts_quotes.php`,
   `instantcharts_quotes_watch.php`, `instantcharts_messages.php`, the
   `_<exchange>.php` endpoint stubs, and the site pages.
