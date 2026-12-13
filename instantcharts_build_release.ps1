@@ -5,15 +5,19 @@
 #   .\instantcharts_build_release.ps1
 #
 # Output:
-#   C:\www\instantcharts\downloads\instantcharts-quote-server.zip   (primary, served as /instantcharts/downloads/...)
-#   C:\www\downloads\server\instantcharts-quote-server.zip          (legacy URL /downloads/server/...)
+#   C:\www\instantcharts\instantcharts-quote-server.zip            (project root, /instantcharts/...)
+#   C:\www\instantcharts\downloads\instantcharts-quote-server.zip  (downloads folder)
+#   C:\www\instantcharts-quote-server.zip                          (document root, /instantcharts-quote-server.zip)
+#   C:\www\downloads\server\instantcharts-quote-server.zip         (legacy URL /downloads/server/...)
 #
 # Excluded from the archive: git metadata, runtime logs and client state, the .xpo
 # price history, previous downloads, and any file that carries credentials.
 
 param(
     [string]$RepoRoot = $PSScriptRoot,
+    [string]$SiteRoot = 'C:\www\instantcharts',
     [string]$SiteDir  = 'C:\www\instantcharts\downloads',
+    [string]$DocRoot  = 'C:\www',
     [string]$LegacyDir = 'C:\www\downloads\server'
 )
 
@@ -52,11 +56,14 @@ function New-Archive([string]$Path) {
     '{0}  {1} bytes  {2} files' -f $item.FullName, $item.Length, $files.Count
 }
 
-New-Archive (Join-Path $SiteDir   $zipName)
+New-Archive (Join-Path $SiteRoot $zipName)
+New-Archive (Join-Path $SiteDir  $zipName)
+New-Archive (Join-Path $DocRoot  $zipName)
 New-Archive (Join-Path $LegacyDir $zipName)
 
 Write-Host ''
 Write-Host 'Served as:'
+Write-Host '  http://127.0.0.1/instantcharts/instantcharts-quote-server.zip'
 Write-Host '  http://127.0.0.1/instantcharts/downloads/instantcharts-quote-server.zip'
-Write-Host '  http://10.10.50.197/instantcharts/downloads/instantcharts-quote-server.zip'
+Write-Host '  http://127.0.0.1/instantcharts-quote-server.zip'
 Write-Host '  http://127.0.0.1/downloads/server/instantcharts-quote-server.zip  (legacy)'
