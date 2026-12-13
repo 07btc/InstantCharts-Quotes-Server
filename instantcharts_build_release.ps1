@@ -1,4 +1,4 @@
-﻿# instantcharts_build_release.ps1
+# instantcharts_build_release.ps1
 #
 # Packages the project into the installer archive distributed from the website.
 #
@@ -14,7 +14,7 @@
 # price history, previous downloads, and any file that carries credentials.
 
 param(
-    [string]$RepoRoot = $PSScriptRoot,
+    [string]$RepoRoot = 'C:\ic',
     [string]$SiteRoot = 'C:\www\instantcharts',
     [string]$SiteDir  = 'C:\www\instantcharts\downloads',
     [string]$DocRoot  = 'C:\www',
