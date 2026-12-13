@@ -1,0 +1,18 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\ODBC\ODBC.INI\ODBC Data Sources]
+"abinstantcharts"="MySQL ODBC 8.0 Unicode Driver"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\ODBC\ODBC.INI\abinstantcharts]
+"Driver"="C:\\Program Files (x86)\\MySQL\\Connector ODBC 8.0\\myodbc8w.dll"
+"Description"="InstantCharts quotes for AmiBroker"
+"Server"="127.0.0.1"
+"Port"="3306"
+"User"="root"
+"Password"="gthdsq"
+"Database"="instantcharts"
+"Option"="3"
+"Charset"="utf8mb4"
+"AllowBigResults"="1"
+"NO_SSPS"="1"
+"SSLMode"="DISABLED"
