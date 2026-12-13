@@ -8,7 +8,7 @@
 ![PHP](https://img.shields.io/badge/PHP-8.5-777bb4)
 
 InstantCharts Quotes Server is a bridge: it takes quotes from any source — an
-exchange, a scraper, a database — and re-publishes them as DBC packets on port
+exchange, a scraper, a database — and re-publishes them as CDAB packets on port
 `2189`, the wire format TradeStation's GlobalServer natively understands.
 **Binance** is the flagship example and works out of the box; other exchanges
 plug in through `_<exchange>.php`. It runs as a Windows service and installs
@@ -22,7 +22,7 @@ with a single script.
   24h OHLC, best bid/ask, volume and trade count.
 - **Any data source** — wire in Bybit, OKX, Coinbase, Kraken, KuCoin and more
   through pluggable `_<exchange>.php` endpoints.
-- **DBC wire protocol** — speaks the legacy CDAB/DBC format so GlobalServer
+- **CDAB wire protocol** — speaks the CDAB packet format so GlobalServer
   connects to it like a native vendor feed (no plugins, no converters).
 - **Persistent storage** — all quotes land in a MySQL table for audit,
   monitoring and export.
@@ -42,7 +42,7 @@ Any data source (Binance, exchange, feed, database)
 PHP service (instantcharts_quotes.php)
         |
         +--> MySQL instantcharts.binance_ft
-        +--> InstantCharts Server DBC :2189
+        +--> InstantCharts Server CDAB :2189
                  |
                  v
         TradeStation (GlobalServer)
@@ -50,7 +50,7 @@ PHP service (instantcharts_quotes.php)
 
 Quotes flow from the configured source into a PHP service process, which writes
 the current quote for each symbol into MySQL and simultaneously publishes CDAB
-packets to a DBC stream on port `2189`. TradeStation's GlobalServer connects to
+packets to a TCP stream on port `2189`. TradeStation's GlobalServer connects to
 that port over the LAN and treats the feed as a normal vendor data source.
 
 ## Quick start
@@ -88,7 +88,7 @@ Full instructions: **[Install](instantcharts_install.md)** ·
 - `instantcharts_<hash>.php` — the compiled code bundle
 - `_<exchange>.php` — exchange/source endpoint definitions (Binance ships implemented; others are stubs)
 - `install_modules\` — Apache / PHP / MySQL configuration templates
-- `instantcharts_217e6e85\` — binary DBC templates
+- `instantcharts_217e6e85\` — binary CDAB packet templates
 - `instantcharts.sql` — database dump
 
 The `instantcharts_xpo\` price-history archive and the `instantcharts_12c297ea\`
@@ -116,3 +116,18 @@ See [LICENSE](LICENSE) for the full terms.
 
 Found a vulnerability? Please report it privately — see
 [SECURITY.md](SECURITY.md).
+
+## Disclaimer
+
+**TradeStation is not our product.** TradeStation, GlobalServer and any related
+names are trademarks or registered trademarks of their respective owners. This
+project is an independent, unofficial third-party bridge: it is not affiliated
+with, authorized, endorsed or sponsored by TradeStation or its parent company,
+and it is not a TradeStation product or a replacement for one.
+
+A working TradeStation installation (including GlobalServer and its vendor
+package) is supplied and licensed by TradeStation, not by this repository. No
+TradeStation software is bundled or redistributed here. The CDAB packet format
+is spoken purely for interoperability, and all use of TradeStation's software
+remains subject to its own license terms.
+
