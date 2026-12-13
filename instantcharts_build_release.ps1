@@ -47,6 +47,8 @@ function New-Archive([string]$Path) {
             $rel = $f.FullName.Substring($RepoRoot.Length + 1).Replace('\', '/')
             [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $f.FullName, $rel, 'Optimal') | Out-Null
         }
+        # keep the runtime directory in the tree, but without logs or client state
+        $null = $zip.CreateEntry('instantcharts_12c297ea/', [System.IO.Compression.CompressionLevel]::NoCompression)
     } finally {
         $zip.Dispose()
     }
