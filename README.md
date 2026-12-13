@@ -1,7 +1,7 @@
 # InstantCharts Quotes Server
 
 > Bring market data from any source — **Binance**, Bybit, OKX and more — into
-> **TradeStation** (GlobalServer) over the native DBC protocol, stored in MySQL.
+> **TradeStation** (GlobalServer) over the native protocol, stored in MySQL.
 
 ![License](https://img.shields.io/badge/license-PolyForm--Noncommercial%201.0.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2B-lightgrey)
