@@ -16,3 +16,7 @@ Desktop.ini
 # The installer templates below ship with a CHANGE_ME placeholder.
 # When you set a real password, keep that value OUT of git.
 # Add your own overrides here (e.g. a local .env-style file) as needed.
+
+# ---- Release build artifacts ----
+*.zip
+

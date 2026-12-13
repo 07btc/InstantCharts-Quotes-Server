@@ -5,6 +5,7 @@
 #   .\instantcharts_build_release.ps1
 #
 # Output:
+#   C:\ic\instantcharts-quote-server.zip                           (repository root, next to this script)
 #   C:\www\instantcharts\instantcharts-quote-server.zip            (project root, /instantcharts/...)
 #   C:\www\instantcharts\downloads\instantcharts-quote-server.zip  (downloads folder)
 #   C:\www\instantcharts-quote-server.zip                          (document root, /instantcharts-quote-server.zip)
@@ -36,6 +37,7 @@ $files = Get-ChildItem $RepoRoot -Recurse -File -Force | Where-Object {
     if ($rel -match '\.log$') { return $false }
     if ($rel -match '^instantcharts_12c297ea/') { return $false }
     if ($rel -match '07btc_com_(quotes|clients|service)') { return $false }
+    if ($_.Extension -eq '.zip') { return $false }
     return $true
 }
 
@@ -56,6 +58,7 @@ function New-Archive([string]$Path) {
     '{0}  {1} bytes  {2} files' -f $item.FullName, $item.Length, $files.Count
 }
 
+New-Archive (Join-Path $RepoRoot $zipName)
 New-Archive (Join-Path $SiteRoot $zipName)
 New-Archive (Join-Path $SiteDir  $zipName)
 New-Archive (Join-Path $DocRoot  $zipName)
