@@ -77,24 +77,6 @@ Full instructions: **[Install](instantcharts_install.md)** ·
 | [instantcharts_xpo.md](instantcharts_xpo.md) | The `instantcharts_xpo` price-history archive format |
 | [RESTORE.md](RESTORE.md) | Re-register the three Windows services after a machine move |
 
-## Repository layout
-
-- `instantcharts_quotes.php` — service entry point (CLI options and run modes)
-- `instantcharts_quotes_watch.php` — freshness watchdog with Telegram alerts
-- `instantcharts_service.py` — Windows service wrapper
-- `instantcharts_config.php` — settings (credentials live here)
-- `instantcharts_messages.php` — alert text templates
-- `instantcharts_4e37afd9.php` — bootstrap, loads config and the code bundle
-- `instantcharts_<hash>.php` — the compiled code bundle
-- `_<exchange>.php` — exchange/source endpoint definitions (Binance ships implemented; others are stubs)
-- `install_modules\` — Apache / PHP / MySQL configuration templates
-- `instantcharts_217e6e85\` — binary CDAB packet templates
-- `instantcharts.sql` — database dump
-
-The `instantcharts_xpo\` price-history archive and the `instantcharts_12c297ea\`
-runtime state are intentionally **not** part of the source tree (see
-[.gitignore](.gitignore)).
-
 ## License
 
 Licensed under the **PolyForm Noncommercial License 1.0.0**. You may use,
