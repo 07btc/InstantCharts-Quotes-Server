@@ -24,7 +24,7 @@ For production deployments and commercial use, paid support is available:
 | **Maintenance** | Priority troubleshooting, upgrades, and monitoring advice |
 | **Commercial license** | The right to use the software commercially, which the public license does not grant |
 
-Contact **support@03btc.com** for pricing and availability.
+Contact **03btc.com@gmail.com** for pricing and availability.
 
 ## Before you ask for help
 

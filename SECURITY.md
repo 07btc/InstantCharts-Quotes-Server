@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 If you find a security issue, **do not open a public issue**. Please report it
-privately to **support@03btc.com**.
+privately to **03btc.com@gmail.com**.
 
 Include:
 

@@ -102,7 +102,7 @@ modify and distribute this software for **non-commercial purposes** at no cost.
 
 **Commercial use requires a separate paid license.** For a commercial license,
 or for paid support, installation and customization, contact
-`support@03btc.com`.
+`03btc.com@gmail.com`.
 
 See [LICENSE](LICENSE) for the full terms.
 
