@@ -75,6 +75,7 @@ $fmt = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'
  @keyframes fu{0%{background:rgba(14,203,129,.22)}100%{background:transparent}}
  @keyframes fd{0%{background:rgba(246,70,93,.22)}100%{background:transparent}}
  footer{margin-top:20px;display:flex;gap:20px;font-size:14px;flex-wrap:wrap}
+ .top-nav{display:flex;gap:20px;font-size:14px;flex-wrap:wrap;margin:0 0 16px}
  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
  .upd{color:var(--muted);font-size:12px;margin-top:10px}
 </style>
@@ -85,6 +86,8 @@ $fmt = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'
     <div class="brand"><b>03btc.com</b><span>Binance futures quotes for TradeStation</span></div>
     <div class="pill" id="pill"><span class="dot"></span><span id="pill-text">connecting</span></div>
   </header>
+
+  <nav class="top-nav"><a href="quotes.php">All quotes</a><a href="workers.php">Clients</a></nav>
 
   <div class="stats">
     <div class="stat"><div class="k">Symbols</div><div class="v" id="t-symbols"><?= (int)$symbols ?></div></div>
@@ -104,11 +107,6 @@ $fmt = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'
     </table>
   </div>
 
-  <footer>
-    <a href="quotes.php">All quotes</a>
-    <a href="workers.php">Clients</a>
-    <a href="api.php">JSON API</a>
-  </footer>
   <div class="upd" id="stamp">updated <?= $fmt(date('H:i:s')) ?> local</div>
 </div>
 

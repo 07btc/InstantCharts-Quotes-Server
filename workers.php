@@ -23,7 +23,7 @@ if ($raw !== false) {
 
 $serverPort = @fsockopen('127.0.0.1', 2189, $errno, $errstr, 2) !== false;
 
-$stateFile = __DIR__ . '/instantcharts/instantcharts_12c297ea/07btc_com_clients.json';
+$stateFile = __DIR__ . '/instantcharts_12c297ea/07btc_com_clients.json';
 $clients = [];
 if (is_file($stateFile)) {
     $state = json_decode((string)@file_get_contents($stateFile), true);
@@ -86,6 +86,7 @@ $fmt = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'
  .ok{color:var(--green);font-weight:600}.bad{color:var(--red);font-weight:600}.muted{color:var(--muted)}
  footer{margin-top:18px;display:flex;gap:20px;font-size:14px}
  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+ .top-nav{display:flex;gap:20px;font-size:14px;margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -94,6 +95,8 @@ $fmt = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'
     <div class="brand"><b>Clients</b><span>connected machines and server state</span></div>
     <div class="pill <?= $working ? '' : 'off' ?>"><span class="dot"></span><?= $working ? 'live' : 'offline' ?></div>
   </header>
+
+  <nav class="top-nav"><a href="index.php">Home</a><a href="quotes.php">All quotes</a></nav>
 
   <div class="panel">
     <h2>Server</h2>
@@ -128,7 +131,6 @@ $fmt = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'
     <?php endif; ?>
   </div>
 
-  <footer><a href="index.php">Home</a><a href="quotes.php">All quotes</a><a href="api.php">JSON API</a></footer>
 </div>
 </body>
 </html>

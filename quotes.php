@@ -64,6 +64,7 @@ $vol = static function ($v): string {
  .sym{font-weight:600}
  .up{color:var(--green)} .down{color:var(--red)} .muted{color:var(--muted)}
  footer{margin-top:18px;display:flex;gap:20px;font-size:14px}
+ .top-nav{display:flex;gap:20px;font-size:14px;margin:0 0 14px}
  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 </style>
 </head>
@@ -72,6 +73,7 @@ $vol = static function ($v): string {
   <header>
     <div class="brand"><b>All quotes</b><span><?= count($rows) ?> symbols, refresh 10 s</span></div>
   </header>
+  <nav class="top-nav"><a href="index.php">Home</a><a href="workers.php">Clients</a></nav>
   <div class="panel">
     <?php if ($dbError !== ''): ?>
       <p class="down" style="padding:16px">Database: <?= $fmt($dbError) ?></p>
@@ -100,7 +102,6 @@ $vol = static function ($v): string {
     </table>
     <?php endif; ?>
   </div>
-  <footer><a href="index.php">Home</a><a href="workers.php">Clients</a><a href="api.php">JSON API</a></footer>
 </div>
 </body>
 </html>
